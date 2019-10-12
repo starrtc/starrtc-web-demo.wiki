@@ -22,5 +22,16 @@ https://webrtc.github.io/samples/src/content/getusermedia/gum/  访问这个看�
 
 - web端只能看到自己的画面，而看不到对方的画面<br/> 
 先看控制台报不报错，然后看看你index.js里面，webrtc ip改没改，然后再检查相关端口通不通（注意有些端口是udp）。
-- web demo无法连接私有部署服务，wss报错？
-首先确定是那种问题，常见的有
+- web demo无法连接私有部署服务，wss报错？<br/> 
+首先确定是哪种问题，常见的有<br/>
+**拒绝连接错误**<br/> 
+![](https://raw.githubusercontent.com/elesos/assets/master/work/web-2.png)<br/>
+出现这个错误后，主要检查对应ip、端口的连通性，此例中应检测127.0.0.1:19903端口是否能联通，如不能联通，继续检查对应服务是否启动，防火墙是否对端口有限制<br/><br/>
+**证书信任错误**<br/>
+![](https://raw.githubusercontent.com/elesos/assets/master/work/web-1.png)<br/>
+出现此错误的原因是，wss和https相同为加密连接，需要证书，此证书在私有部署的服务端程序目录下，默认是自签名证书，仅供测试，不具备有效性。在使用自签名证书前，需要在浏览器访问一次，进行证书信任，信任过后本机上的wss就不会再报错了。<br/>
+需在本机浏览器输入<br/>
+https://服务端ip:29991-29995<br/>
+访问五个端口，如果遇到浏览器提示警告，需选择继续访问，直到出现页面，操作完成后，信任证书操作结束。wss可以正常链接，如果有有效正式证书，可替换掉服务端目录下的证书，此步骤即可省略。<br/>
+29991-29995分别对应五个服务端服务，详情请看服务端[服务端](https://github.com/starrtc/starrtc-server)说明
+
