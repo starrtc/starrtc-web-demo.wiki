@@ -22,3 +22,5 @@ https://webrtc.github.io/samples/src/content/getusermedia/gum/  访问这个看�
 
 - web端只能看到自己的画面，而看不到对方的画面<br/> 
 先看控制台报不报错，然后看看你index.js里面，webrtc ip改没改，然后再检查相关端口通不通（注意有些端口是udp）。
+- web demo无法连接私有部署服务，wss报错？
+首先确定是那种问题，常见的有
