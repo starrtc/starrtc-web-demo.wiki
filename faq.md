@@ -20,7 +20,7 @@ https://webrtc.github.io/samples/src/content/getusermedia/gum/  访问这个看�
 - 本地开发必须部署web服务器吗？<br/> 
 不用，可以直接拖到浏览器里面就可以测试了。
 
-- web端只能看到自己的画面，而看不到对方的画面<br/> 
+- web端只能看到自己的画面，而看不到对方的画面？<br/> 
 先看控制台报不报错，然后看看你index.js里面，webrtc ip改没改，然后再检查相关端口通不通（注意有些端口是udp）。
 - web demo无法连接私有部署服务，wss报错？<br/> 
 首先确定是哪种问题，常见的有<br/>
@@ -34,4 +34,7 @@ https://webrtc.github.io/samples/src/content/getusermedia/gum/  访问这个看�
 https://服务端ip:29991-29995<br/>
 访问五个端口，如果遇到浏览器提示警告，需选择继续访问，直到出现页面，操作完成后，信任证书操作结束。wss可以正常链接，如果有有效正式证书，可替换掉服务端目录下的证书，此步骤即可省略。<br/>
 29991-29995分别对应五个服务端服务，详情请看服务端[服务端](https://github.com/starrtc/starrtc-server)说明
+- web 端怎么做客户端录屏？<br/> 
+web端 SDK 已经在相关回调中返回了 MediaStream 对象，使用 webrtc 的 MediaStream Recording API 即可做录屏<br/> 
+参考https://webrtc.github.io/samples/src/content/getusermedia/record/
 
